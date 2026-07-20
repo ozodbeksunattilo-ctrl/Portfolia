@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #020617;
+}
+
+
+/* ===============================
+   COSMIC PARTICLES BACKGROUND
+================================ */
+
+.stars,
+.stars2,
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* Small glowing particles */
+
+.stars::before {
+  content: "";
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  background: #fff;
+  border-radius: 50%;
+
+  top:50%;
+  left:50%;
+
+  box-shadow:
+  50px -80px #38bdf8,
+  -90px 40px #fff,
+  120px 70px #22d3ee,
+  -150px -120px #38bdf8,
+  200px -40px #fff,
+  -230px 100px #22d3ee,
+  300px 130px #38bdf8,
+  -350px -80px #fff,
+  420px 60px #22d3ee,
+  -420px 180px #38bdf8,
+  600px -150px #fff,
+  -600px 220px #22d3ee;
+
+  animation:
+  explode 12s ease-in-out infinite,
+  glow 2s ease-in-out infinite alternate;
+}
+
+
+
+/* Bigger stars */
+
+.stars2::before{
+
+content:"";
+
+position:absolute;
+
+width:8px;
+height:8px;
+
+top:30%;
+left:40%;
+
+border-radius:50%;
+
+background:#22d3ee;
+
+box-shadow:
+
+100px 100px 15px #22d3ee,
+-150px 50px 20px #fff,
+200px -100px 20px #38bdf8,
+-300px -150px 25px #22d3ee,
+350px 200px 20px #fff;
+
+
+animation:
+floatStars 15s linear infinite,
+pulse 1.5s infinite alternate;
+
+}
+
+
+
+/* Meteor */
+
+.shooting-stars::before,
+.shooting-stars::after{
+
+content:"";
+
+position:absolute;
+
+width:250px;
+height:3px;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+#fff,
+transparent
+);
+
+filter:
+drop-shadow(0 0 10px #38bdf8);
+
+transform:rotate(-35deg);
+
+animation:meteor 5s linear infinite;
+
+}
+
+
+
+.shooting-stars::before{
+
+top:20%;
+left:-300px;
+
+}
+
+
+.shooting-stars::after{
+
+top:70%;
+left:-400px;
+
+animation-delay:2.5s;
+
+}
+
+
+
+/* Particle explosion */
+
+@keyframes explode{
+
+0%{
+
+transform:
+translate(0,0)
+scale(.5);
+
+opacity:0;
+
+}
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+50%{
+
+transform:
+translate(40px,-80px)
+scale(1.5);
+
+}
+
+
+100%{
+
+transform:
+translate(-80px,200px)
+scale(.5);
+
+opacity:0;
+
+}
+
+}
+
+
+
+
+@keyframes floatStars{
+
+0%{
+
+transform:
+translateY(0)
+rotate(0);
+
+}
+
+
+100%{
+
+transform:
+translateY(-700px)
+rotate(360deg);
+
+}
+
+}
+
+
+
+
+@keyframes glow{
+
+from{
+
+filter:
+drop-shadow(0 0 3px #38bdf8);
+
+}
+
+to{
+
+filter:
+drop-shadow(0 0 20px #22d3ee);
+
+}
+
+}
+
+
+
+
+@keyframes pulse{
+
+from{
+
+scale:1;
+
+}
+
+to{
+
+scale:1.8;
+
+}
+
+}
+
+
+
+
+@keyframes meteor{
+
+
+0%{
+
+transform:
+translateX(0)
+translateY(0)
+rotate(-35deg);
+
+opacity:0;
+
+}
+
+
+10%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+transform:
+translateX(1800px)
+translateY(700px)
+rotate(-35deg);
+
+opacity:0;
+
+}
+
+}
