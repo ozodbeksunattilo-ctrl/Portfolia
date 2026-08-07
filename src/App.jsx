@@ -1,4 +1,5 @@
 import React from "react";
+import { LanguageProvider } from "./context/LanguageContext";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 
@@ -11,74 +12,41 @@ import Contact from "./Pages/Contact";
 
 function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#020617] text-white">
+    <LanguageProvider>
+      <div className="relative min-h-screen overflow-x-hidden bg-[#020617] text-white">
+        {/* 🌌 Premium Space Background */}
+        <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden">
+          {/* Purple ambient glow */}
+          <div className="purple-glow"></div>
 
-      {/* 🌌 Premium Space Background */}
-      <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden">
+          {/* Moving particles */}
+          <div className="stars"></div>
 
-        {/* Purple ambient glow */}
-        <div className="purple-glow"></div>
+          {/* Big glowing stars */}
+          <div className="stars2"></div>
 
+          {/* Meteors */}
+          <div className="shooting-stars"></div>
 
-        {/* Moving particles */}
-        <div className="stars"></div>
+          {/* Bottom neon line */}
+          <div className="bottom-line"></div>
+        </div>
 
+        {/* Website Content */}
+        <main className="relative z-10">
+          <Header />
 
-        {/* Big glowing stars */}
-        <div className="stars2"></div>
-
-
-        {/* Meteors */}
-        <div className="shooting-stars"></div>
-
-
-        {/* Bottom neon line */}
-        <div className="bottom-line"></div>
-
-      </div>
-
-
-      {/* Website Content */}
-      <main className="relative z-10">
-
-        <Header />
-
-
-        <section id="home">
           <Home />
-        </section>
-
-
-        <section id="about">
           <About />
-        </section>
-
-
-        <section id="skills">
           <Skills />
-        </section>
-
-
-        <section id="experience">
           <Experience />
-        </section>
-
-
-        <section id="projects">
           <Projects />
-        </section>
-
-
-        <section id="contact">
           <Contact />
-        </section>
 
-
-        <Footer />
-
-      </main>
-
-    </div>
+          <Footer />
+        </main>
+      </div>
+    </LanguageProvider>
   );
 }
 
