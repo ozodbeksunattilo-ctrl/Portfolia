@@ -56,6 +56,7 @@ function Home() {
             href="https://github.com/ozodbeksunattilo-ctrl"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub profili"
             className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-2xl text-white hover:border-cyan-400 hover:text-cyan-400 hover:shadow-[0_0_20px_#22d3ee] duration-300"
           >
             <FaGithub />

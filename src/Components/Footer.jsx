@@ -82,6 +82,7 @@ function Footer() {
                 href="https://github.com/ozodbeksunattilo-ctrl"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="GitHub profili"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-white hover:text-cyan-400 hover:border-cyan-400 hover:shadow-[0_0_25px_#22d3ee] duration-300"
               >
                 <FaGithub />
@@ -91,6 +92,7 @@ function Footer() {
                 href="https://t.me/begmatovotabek"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Telegram profili"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-white hover:text-cyan-400 hover:border-cyan-400 hover:shadow-[0_0_25px_#22d3ee] duration-300"
               >
                 <FaTelegram />
@@ -100,6 +102,7 @@ function Footer() {
                 href="https://www.instagram.com/otabek_31.08?igsh=MWg1dXF3dzd4YTJndg=="
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Instagram profili"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-white hover:text-cyan-400 hover:border-cyan-400 hover:shadow-[0_0_25px_#22d3ee] duration-300"
               >
                 <FaInstagram />
@@ -109,6 +112,7 @@ function Footer() {
                 href="https://www.linkedin.com/in/otabek-begmatov-249773427"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="LinkedIn profili"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-white hover:text-cyan-400 hover:border-cyan-400 hover:shadow-[0_0_25px_#22d3ee] duration-300"
               >
                 <FaLinkedin />
@@ -120,7 +124,7 @@ function Footer() {
         <div className="my-10 sm:my-12 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent"></div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-gray-500 text-center text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center">
+          <p className="text-gray-400 text-center text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center">
             © {new Date().getFullYear()} OTABEK.DEV. {t.footer.rights}
             <span className="inline-flex items-center gap-1">
               Made with <FaHeart className="text-red-500" /> {t.footer.madeWith}
@@ -129,6 +133,7 @@ function Footer() {
 
           <a
             href="#home"
+            aria-label="Yuqoriga qaytish / Scroll to top"
             className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-black text-lg sm:text-xl hover:scale-110 hover:shadow-[0_0_30px_#22d3ee] duration-300"
           >
             <FaArrowUp />

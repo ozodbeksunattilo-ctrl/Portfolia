@@ -55,14 +55,15 @@ function Projects() {
               href={`https://github.com/${GITHUB_USER}/${repo}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${item.title} - ${p.viewCode}`}
               className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 overflow-hidden hover:border-cyan-400/50 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300"
             >
               <div className="flex items-start justify-between gap-3 mb-3">
                 <h3 className="font-bold text-lg text-white leading-snug">{item.title}</h3>
-                <FiArrowUpRight className="shrink-0 text-gray-500 group-hover:text-cyan-400 transition-colors mt-1" />
+                <FiArrowUpRight className="shrink-0 text-gray-400 group-hover:text-cyan-400 transition-colors mt-1" />
               </div>
 
-              <p className="text-gray-400 text-sm leading-relaxed flex-1">{item.description}</p>
+              <p className="text-gray-300 text-sm leading-relaxed flex-1">{item.description}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {tags.map((tag) => (
@@ -75,7 +76,7 @@ function Projects() {
                 ))}
               </div>
 
-              <div className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-gray-500 group-hover:text-cyan-400 transition-colors">
+              <div className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-gray-400 group-hover:text-cyan-400 transition-colors">
                 <FiGithub /> {p.viewCode}
               </div>
             </a>

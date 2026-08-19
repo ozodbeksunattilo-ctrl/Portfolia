@@ -71,8 +71,11 @@ function Header() {
         <div className="hidden lg:flex items-center gap-4">
           {/* Chiroyli Select (Til tanlash) */}
           <div className="relative flex items-center bg-white/5 border border-white/10 rounded-full px-3.5 py-2 hover:border-cyan-500/50 transition-all duration-300 shadow-inner">
+            <label htmlFor="lang-select-desktop" className="sr-only">Tilni tanlash</label>
             <FaGlobe className="text-cyan-400 mr-2 text-sm" />
             <select
+              id="lang-select-desktop"
+              aria-label="Tilni tanlash / Select language"
               value={lang}
               onChange={(e) => setLang(e.target.value)}
               className="bg-transparent text-white text-sm font-semibold outline-none cursor-pointer appearance-none pr-5 focus:ring-0"
@@ -125,11 +128,13 @@ function Header() {
 
           {/* Mobile Select (Til tanlash) */}
           <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-            <div className="flex items-center gap-2.5 text-white font-medium">
+            <label htmlFor="lang-select-mobile" className="flex items-center gap-2.5 text-white font-medium cursor-pointer">
               <FaGlobe className="text-cyan-400" />
               <span>Til / Language</span>
-            </div>
+            </label>
             <select
+              id="lang-select-mobile"
+              aria-label="Tilni tanlash / Select language"
               value={lang}
               onChange={(e) => setLang(e.target.value)}
               className="bg-slate-800 text-white border border-white/10 rounded-lg px-3 py-1.5 outline-none cursor-pointer font-medium"

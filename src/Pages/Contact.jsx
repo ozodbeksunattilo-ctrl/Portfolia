@@ -156,13 +156,14 @@ function Contact() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${label}: ${value}`}
                 className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 hover:border-cyan-400/60 hover:bg-white/10 transition-colors"
               >
                 <span className="flex items-center justify-center h-10 w-10 rounded-lg bg-cyan-400/10 text-cyan-400 text-base shrink-0">
                   <Icon />
                 </span>
                 <span className="flex flex-col overflow-hidden">
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-gray-500">
+                  <span className="font-mono text-[11px] uppercase tracking-wide text-gray-400">
                     {label}
                   </span>
                   <span className="text-white text-sm group-hover:text-cyan-400 transition-colors truncate">
@@ -187,74 +188,79 @@ function Contact() {
           <form onSubmit={onSubmit} className="relative space-y-5">
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+                <label htmlFor="contact-name" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
                   {c.labels.name}
                 </label>
                 <input
+                  id="contact-name"
                   name="name"
                   value={form.name}
                   onChange={onChange}
                   placeholder={c.placeholders.name}
                   required
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none focus:border-cyan-400 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+                <label htmlFor="contact-email" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
                   {c.labels.email}
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={onChange}
                   placeholder={c.placeholders.email}
                   required
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none focus:border-cyan-400 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+                <label htmlFor="contact-subject" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
                   {c.labels.subject}
                 </label>
                 <input
+                  id="contact-subject"
                   name="subject"
                   value={form.subject}
                   onChange={onChange}
                   placeholder={c.placeholders.subject}
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none focus:border-cyan-400 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+                <label htmlFor="contact-phone" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
                   {c.labels.phone}
                 </label>
                 <input
+                  id="contact-phone"
                   type="tel"
                   name="phone"
                   value={form.phone}
                   onChange={onChange}
                   placeholder={c.placeholders.phone}
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none focus:border-cyan-400 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+              <label htmlFor="contact-message" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
                 {c.labels.message}
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 value={form.message}
                 onChange={onChange}
                 placeholder={c.placeholders.message}
                 required
                 rows={5}
-                className="w-full resize-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none focus:border-cyan-400 transition-colors"
+                className="w-full resize-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
               />
             </div>
 

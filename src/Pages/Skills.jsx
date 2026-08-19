@@ -9,7 +9,7 @@ const skillsList = [
   { name: "JavaScript", icon: <FaJs className="text-yellow-400 text-5xl sm:text-6xl" />, level: 85 },
   {
     name: "React",
-    icon: <FaReact className="text-cyan-400 text-5xl sm:text-6xl animate-spin [animation-duration:8s]" />,
+    icon: <FaReact className="text-cyan-400 text-5xl sm:text-6xl animate-spin [animation-duration:8s]" style={{ willChange: "transform" }} />,
     level: 80,
   },
   { name: "Tailwind CSS", icon: <SiTailwindcss className="text-sky-400 text-5xl sm:text-6xl" />, level: 90 },
