@@ -58,10 +58,10 @@ export function LanguageProvider({ children }) {
         text: "HTML, CSS, JavaScript, React, Tailwind CSS va Git yordamida zamonaviy, tezkor va responsive web ilovalar yarataman.",
       },
       experience: {
-        eyebrow: "Yo'lim",
-        titleLine1: "Mening",
-        titleLine2: "Tajribam",
-        text: "Birinchi HTML sahifamdan zamonaviy React ilovalarigacha bo'lgan o'quv yo'lim.",
+        eyebrow: "Yo'lim & Yutuqlarim",
+        titleLine1: "Mening Tajribam va",
+        titleLine2: "Sertifikatlarim",
+        text: "Birinchi HTML sahifamdan zamonaviy React ilovalarigacha bo'lgan o'quv yo'lim hamda erishgan sertifikatlarim.",
         items: [
           {
             year: "2023",
@@ -88,6 +88,21 @@ export function LanguageProvider({ children }) {
               "Professional portfolio yaratdim va real freelance loyihalar ustida ishlashni boshladim.",
           },
         ],
+        certificatesTitle: "Sertifikatlar va Yutuqlar",
+        certificatesSubtitle: "Xalqaro va mahalliy musobaqalarda erishgan rasmiy sertifikatlarim",
+        certificates: [
+          {
+            id: "mars-hackathon-2026",
+            title: "Mars Hackathon Participant Sertifikati",
+            issuer: "Mars IT School & Raqamli Texnologiyalar Vazirligi & IT Park",
+            date: "16-Avgust 2026",
+            group: "Delete Group",
+            certId: "MIS-2026-00258",
+            description: "Mars Hackathon Avgust 2026 tanlov-saralash bosqichida 'Delete Group' jamoasi tarkibida faol ishtirok etgani uchun berilgan rasmiy sertifikat.",
+            image: "/certificate-mars.jpg",
+            badge: "Mars Hackathon 2026"
+          }
+        ]
       },
       projects: {
         eyebrow: "Loyihalar",
@@ -236,10 +251,10 @@ export function LanguageProvider({ children }) {
         text: "I build modern, fast and responsive web applications using HTML, CSS, JavaScript, React, Tailwind CSS and Git.",
       },
       experience: {
-        eyebrow: "Journey",
-        titleLine1: "My",
-        titleLine2: "Experience",
-        text: "My learning path from the first HTML page to building modern React applications.",
+        eyebrow: "Journey & Achievements",
+        titleLine1: "My Experience &",
+        titleLine2: "Certificates",
+        text: "My learning path from the first HTML page to building modern React applications and earned certificates.",
         items: [
           {
             year: "2023",
@@ -263,9 +278,24 @@ export function LanguageProvider({ children }) {
             year: "2026",
             title: "Portfolio & Freelance",
             description:
-              "Built a professional portfolio and started working on real-world freelance projects.",
+              "Created a professional portfolio and started working on real freelance projects.",
           },
         ],
+        certificatesTitle: "Certificates & Achievements",
+        certificatesSubtitle: "Official certificates achieved from hackathons and competitions",
+        certificates: [
+          {
+            id: "mars-hackathon-2026",
+            title: "Mars Hackathon Participant Certificate",
+            issuer: "Mars IT School, Ministry of Digital Technologies & IT Park",
+            date: "August 16, 2026",
+            group: "Delete Group",
+            certId: "MIS-2026-00258",
+            description: "Official certificate awarded for active participation in Mars Hackathon August 2026 with 'Delete Group' team.",
+            image: "/certificate-mars.jpg",
+            badge: "Mars Hackathon 2026"
+          }
+        ]
       },
       projects: {
         eyebrow: "Projects",
@@ -414,10 +444,10 @@ export function LanguageProvider({ children }) {
         text: "Создаю современные, быстрые и адаптивные веб-приложения с помощью HTML, CSS, JavaScript, React, Tailwind CSS и Git.",
       },
       experience: {
-        eyebrow: "Путь",
-        titleLine1: "Мой",
-        titleLine2: "Опыт",
-        text: "Мой путь обучения от первой HTML-страницы до создания современных React-приложений.",
+        eyebrow: "Путь и Достижения",
+        titleLine1: "Мой Опыт и",
+        titleLine2: "Сертификаты",
+        text: "Мой путь обучения от первой HTML-страницы до современных React-приложений и полученных сертификатов.",
         items: [
           {
             year: "2023",
@@ -444,6 +474,21 @@ export function LanguageProvider({ children }) {
               "Создал профессиональное портфолио и начал работать над реальными фриланс-проектами.",
           },
         ],
+        certificatesTitle: "Сертификаты и Достижения",
+        certificatesSubtitle: "Официальные сертификаты, полученные на хакатонах и соревнованиях",
+        certificates: [
+          {
+            id: "mars-hackathon-2026",
+            title: "Сертификат участника Mars Hackathon",
+            issuer: "Mars IT School, Министерство цифровых технологий и IT Park",
+            date: "16 Августа 2026",
+            group: "Delete Group",
+            certId: "MIS-2026-00258",
+            description: "Официальный сертификат за активное участие в Mars Hackathon Август 2026 в составе команды 'Delete Group'.",
+            image: "/certificate-mars.jpg",
+            badge: "Марс Хакатон 2026"
+          }
+        ]
       },
       projects: {
         eyebrow: "Проекты",
