@@ -1,78 +1,299 @@
-import React from "react";
-import { TypeAnimation } from "react-type-animation";
-import { FaArrowRight, FaDownload, FaGithub } from "react-icons/fa";
-import { useLanguage } from "../context/LanguageContext";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { FiArrowDownRight, FiDownload } from "react-icons/fi";
+import { useLanguage } from "../context/language";
+import { useClock } from "../hooks/useClock";
+import { profile, socials } from "../data/profile";
+import { Lines } from "../Components/ui/Reveal";
+import { EASE } from "../Components/ui/ease";
+import Button from "../Components/ui/Button";
+import Magnetic from "../Components/ui/Magnetic";
 
-function Home() {
+// Token colours for the code card
+const tone = {
+  kw: "text-accent",
+  id: "text-paper",
+  k: "text-mute",
+  s: "text-[#d8c7a3]",
+  b: "text-accent",
+  p: "text-dim",
+};
+
+const CODE = [
+  [["const ", "kw"], ["developer", "id"], [" = {", "p"]],
+  [["  name: ", "k"], ['"Otabek Begmatov"', "s"], [",", "p"]],
+  [["  role: ", "k"], ['"Frontend Developer"', "s"], [",", "p"]],
+  [["  location: ", "k"], ['"Uzbekistan"', "s"], [",", "p"]],
+  [["  ships: ", "k"], ["[", "p"]],
+  [['    "formo.uz"', "s"], [", ", "p"], ['"zolvi.uz"', "s"], [",", "p"]],
+  [['    "educomfort.uz"', "s"], [", ", "p"], ['"mahalladosh.uz"', "s"], [",", "p"]],
+  [["  ],", "p"]],
+  [["  stack: ", "k"], ["[", "p"], ['"React"', "s"], [", ", "p"], ['"Tailwind"', "s"], [", ", "p"], ['"AI"', "s"], ["],", "p"]],
+  [["  available: ", "k"], ["true", "b"], [",", "p"]],
+  [["};", "p"]],
+];
+const TOTAL = CODE.reduce((sum, line) => sum + line.reduce((s, [txt]) => s + txt.length, 0), 0);
+
+// Cuts the code down to the first `count` characters; marks the line holding the caret.
+function sliceCode(count) {
+  let budget = count;
+  let caretLine = -1;
+  const lines = CODE.map((line, li) => {
+    const parts = line.map(([txt, c]) => {
+      const part = txt.slice(0, Math.max(0, budget));
+      budget -= txt.length;
+      return [part, c];
+    });
+    if (caretLine === -1 && budget <= 0) caretLine = li;
+    return parts;
+  });
+  return { lines, caretLine: caretLine === -1 ? CODE.length - 1 : caretLine };
+}
+
+function CodeCard({ play }) {
+  const reduce = useReducedMotion();
+  const [typed, setTyped] = useState(0);
+  const shown = reduce ? TOTAL : typed;
+
+  useEffect(() => {
+    if (!play || reduce) return;
+    const id = setInterval(() => {
+      setTyped((n) => {
+        if (n >= TOTAL) {
+          clearInterval(id);
+          return n;
+        }
+        return n + 2;
+      });
+    }, 18);
+    return () => clearInterval(id);
+  }, [play, reduce]);
+
+  const { lines, caretLine } = sliceCode(shown);
+  return (
+    <figure className="relative border border-line bg-ink-2/80 backdrop-blur-sm">
+      <figcaption className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[11px] text-mute">
+        <span className="flex gap-1.5" aria-hidden>
+          <span className="h-2 w-2 bg-line-strong" />
+          <span className="h-2 w-2 bg-line-strong" />
+          <span className="h-2 w-2 bg-accent" />
+        </span>
+        <span>developer.js</span>
+        <span aria-hidden>JS</span>
+      </figcaption>
+      <pre
+        aria-label="const developer = { name: Otabek Begmatov, role: Frontend Developer, location: Uzbekistan, available: true }"
+        className="overflow-hidden px-4 py-5 font-mono text-[11.5px] leading-[1.85] sm:text-[12.5px]"
+      >
+        <code aria-hidden>
+          {lines.map((line, li) => {
+            if (li > caretLine) return <span key={li} className="block">&nbsp;</span>;
+            return (
+              <span key={li} className="flex">
+                <span className="mr-4 w-5 shrink-0 select-none text-right text-dim/60">{li + 1}</span>
+                <span className="whitespace-pre">
+                  {line.map(([part, c], ti) =>
+                    part ? (
+                      <span key={ti} className={tone[c]}>
+                        {part}
+                      </span>
+                    ) : null
+                  )}
+                  {li === caretLine && (
+                    <span className="caret ml-px inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-accent" />
+                  )}
+                </span>
+              </span>
+            );
+          })}
+        </code>
+      </pre>
+    </figure>
+  );
+}
+
+function Rotator({ words }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
+    return () => clearInterval(id);
+  }, [words.length]);
+
+  return (
+    <span className="relative inline-flex h-[1.4em] overflow-hidden align-bottom">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={words[i]}
+          initial={{ y: "100%" }}
+          animate={{ y: "0%" }}
+          exit={{ y: "-100%" }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="block whitespace-nowrap"
+        >
+          {words[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+function Home({ ready }) {
   const { t } = useLanguage();
+  const h = t.hero;
+  const time = useClock();
+  const ref = useRef(null);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  const spotlight = (e) => {
+    if (e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    ref.current.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  const appear = (delay) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    transition: { duration: 1, ease: EASE, delay },
+  });
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950 px-4"
+      ref={ref}
+      onPointerMove={spotlight}
+      className="relative flex min-h-svh flex-col overflow-hidden pt-16 sm:pt-20"
     >
-      <div className="absolute top-0 left-0 w-72 h-72 sm:w-[450px] sm:h-[450px] rounded-full bg-cyan-500/20 blur-[120px] sm:blur-[180px]" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 sm:w-[450px] sm:h-[450px] rounded-full bg-blue-500/20 blur-[120px] sm:blur-[180px]" />
+      {/* Interactive background */}
+      <div
+        aria-hidden
+        className="grid-lines pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000,transparent)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(560px circle at var(--mx, 75%) var(--my, 35%), rgb(255 91 31 / 0.11), transparent 65%)",
+        }}
+      />
 
-      <div className="absolute top-40 right-10 sm:right-40 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-cyan-400/20 blur-3xl" />
-      <div className="absolute bottom-32 left-10 sm:left-32 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-sky-500/20 blur-3xl" />
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 sm:px-10">
+        {/* Meta row */}
+        <motion.div
+          {...appear(0.1)}
+          className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-line py-4 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mute sm:text-[11px] md:grid-cols-4"
+        >
+          <span className="col-span-2 flex items-center gap-2.5 text-paper md:col-span-1">
+            <span className="relative flex h-2 w-2">
+              <span className="ping-soft absolute inset-0 rounded-full bg-accent" />
+              <span className="relative h-2 w-2 rounded-full bg-accent" />
+            </span>
+            {h.available}
+          </span>
+          <span>
+            <span className="text-dim">◢ </span>
+            {h.location}
+          </span>
+          <span className="tabular-nums">
+            {h.localTime} <span className="text-paper">{time}</span>
+          </span>
+          <span className="hidden text-right text-paper md:block">
+            <Rotator words={h.brand} />
+          </span>
+        </motion.div>
 
-      <div className="relative max-w-5xl mx-auto px-2 sm:px-6 text-center pt-24 pb-16">
-        <p className="text-cyan-400 text-base sm:text-xl font-semibold mb-5">
-          {t.hero.welcome}
-        </p>
+        {/* Name */}
+        <motion.div style={{ y: nameY, opacity: fade }} className="relative mt-10 sm:mt-14">
+          <h1 className="text-[clamp(3.4rem,14.6vw,14rem)] font-semibold uppercase leading-[0.84] tracking-[-0.065em]">
+            <span className="sr-only">Otabek Begmatov — {h.role}</span>
+            <span aria-hidden>
+              <Lines
+                play={ready}
+                delay={0.15}
+                lines={[
+                  "Otabek",
+                  <span className="block pr-[0.05em] text-right">
+                    Begmatov<span className="text-accent">.</span>
+                  </span>,
+                ]}
+              />
+            </span>
+          </h1>
 
-        <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white break-words">
-          Begmatov Otabek
-        </h1>
-
-        <TypeAnimation
-          sequence={t.hero.roles.flatMap((role) => [role, 2000])}
-          wrapper="h2"
-          speed={40}
-          repeat={Infinity}
-          className="mt-6 text-xl sm:text-3xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-transparent"
-        />
-
-        <p className="max-w-3xl mx-auto mt-8 text-gray-400 text-base sm:text-lg leading-8 sm:leading-9">
-          {t.hero.text}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-5 mt-10 sm:mt-12">
-          <a
-            href="#projects"
-            className="px-6 sm:px-8 py-3 sm:py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold flex items-center gap-3 hover:scale-105 duration-300 hover:shadow-[0_0_30px_#22d3ee]"
+          <motion.p
+            {...appear(0.55)}
+            aria-hidden
+            className="mt-6 font-serif text-[clamp(1.6rem,5vw,2.25rem)] italic leading-[0.95] text-accent lg:absolute lg:bottom-[0.35em] lg:left-0 lg:mt-0 lg:text-[clamp(1.75rem,2.6vw,2.75rem)]"
           >
-            {t.hero.viewProjects}
-            <FaArrowRight />
-          </a>
+            Frontend
+            <br className="hidden lg:block" /> Developer
+          </motion.p>
+        </motion.div>
 
-          <button className="px-6 sm:px-8 py-3 sm:py-4 rounded-full border border-cyan-400 text-cyan-400 hover:bg-cyan-500 hover:text-black duration-300 flex items-center gap-3">
-            <FaDownload />
-            {t.hero.downloadCV}
-          </button>
+        {/* Intro + code */}
+        <div className="mt-10 grid gap-12 pb-12 sm:mt-14 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <motion.div {...appear(0.7)} className="lg:col-span-6 xl:col-span-5">
+            <p className="max-w-xl text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.03em]">
+              {h.tagline}
+            </p>
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-mute">{h.description}</p>
 
-          <a
-            href="https://github.com/ozodbeksunattilo-ctrl"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub profili"
-            className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-2xl text-white hover:border-cyan-400 hover:text-cyan-400 hover:shadow-[0_0_20px_#22d3ee] duration-300"
-          >
-            <FaGithub />
-          </a>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mt-14 sm:mt-16">
-          {["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"].map((skill) => (
-            <div
-              key={skill}
-              className="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full border border-cyan-500/20 bg-white/5 text-cyan-300 text-sm sm:text-base hover:bg-cyan-500 hover:text-black duration-300"
-            >
-              {skill}
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button href="#work" icon={FiArrowDownRight}>
+                {h.explore}
+              </Button>
+              {profile.cv && (
+                <Button href={profile.cv} variant="ghost" icon={FiDownload} download>
+                  {h.cv}
+                </Button>
+              )}
+              <div className="flex gap-3">
+                {[socials.github, socials.telegram].map(({ label, href, icon: Icon, color }) => (
+                  <Magnetic key={label} strength={0.3}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-[50px] w-[50px] items-center justify-center border border-line-strong text-lg transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <Icon style={{ color }} />
+                    </a>
+                  </Magnetic>
+                ))}
+              </div>
             </div>
-          ))}
+          </motion.div>
+
+          <motion.div {...appear(0.85)} className="lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
+            <CodeCard play={ready} />
+          </motion.div>
         </div>
+
+        {/* Bottom bar */}
+        <motion.div
+          {...appear(1)}
+          className="mt-auto flex items-center justify-between gap-6 border-t border-line py-5 font-mono text-[11px] uppercase tracking-[0.16em] text-mute"
+        >
+          <a href="#work" className="group flex items-center gap-3 hover:text-paper">
+            <span className="relative block h-8 w-px overflow-hidden bg-line">
+              <motion.span
+                className="absolute inset-x-0 top-0 h-1/2 bg-accent"
+                animate={{ y: ["-100%", "200%"] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </span>
+            {h.scroll}
+          </a>
+          <p className="hidden text-right normal-case tracking-normal sm:block">
+            <span className="font-serif text-[17px] italic text-mute">{h.manifesto}</span>{" "}
+            <span className="font-sans text-[13px] text-paper">{h.manifesto2}</span>
+          </p>
+        </motion.div>
       </div>
     </section>
   );

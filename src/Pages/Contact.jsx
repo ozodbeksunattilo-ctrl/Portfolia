@@ -1,60 +1,39 @@
-import React, { useState } from "react";
-import { FiSend, FiCheckCircle, FiAlertTriangle } from "react-icons/fi";
-import {
-  FaTelegramPlane,
-  FaInstagram,
-  FaLinkedinIn,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaGithub,
-} from "react-icons/fa";
-import { useLanguage } from "../context/LanguageContext";
+import { useState } from "react";
+import { FiArrowUpRight, FiSend, FiCheckCircle, FiAlertTriangle, FiCopy, FiCheck } from "react-icons/fi";
+import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+import { useLanguage } from "../context/language";
+import { profile, socials } from "../data/profile";
+import { Lines, Reveal } from "../Components/ui/Reveal";
+import Magnetic from "../Components/ui/Magnetic";
+import Button from "../Components/ui/Button";
 
+const fieldClass =
+  "peer w-full border-0 border-b border-line-strong bg-transparent px-0 pb-3 pt-2 text-[15px] text-paper placeholder:text-dim outline-none transition-colors focus:border-accent";
+const labelClass = "block font-mono text-[10.5px] uppercase tracking-[0.18em] text-mute";
 
-const TELEGRAM_BOT_TOKEN = "8973021431:AAEgp4Z0n5QCkH3dFs9yzUhQHee-hz3XkUM";
-const TELEGRAM_CHAT_ID = "6148632963";
+function Field({ id, label, textarea, ...props }) {
+  const Tag = textarea ? "textarea" : "input";
+  return (
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <Tag id={id} {...props} className={`${fieldClass} ${textarea ? "resize-none" : ""}`} />
+    </div>
+  );
+}
 
 function Contact() {
   const { t } = useLanguage();
   const c = t.contact;
 
-  const CONTACT_INFO = [
-    {
-      icon: FaTelegramPlane,
-      label: c.info.telegram,
-      value: "@begmatovotabek",
-      href: "https://t.me/begmatovotabek",
-    },
-    {
-      icon: FaInstagram,
-      label: c.info.instagram,
-      value: "@otabek_31.08",
-      href: "https://www.instagram.com/otabek_31.08?igsh=MWg1dXF3dzd4YTJndg==",
-    },
-    {
-      icon: FaEnvelope,
-      label: c.info.email,
-      value: "otabekbegmatov31@gmail.com",
-      href: "mailto:otabekbegmatov31@gmail.com",
-    },
-    {
-      icon: FaPhoneAlt,
-      label: c.info.phone,
-      value: "+998 94 218 16 15",
-      href: "tel:+998942181615",
-    },
-    {
-      icon: FaLinkedinIn,
-      label: c.info.linkedin,
-      value: "otabek-begmatov",
-      href: "https://www.linkedin.com/in/otabek-begmatov-249773427",
-    },
-    {
-      icon: FaGithub,
-      label: c.info.github,
-      value: "ozodbeksunattilo-ctrl",
-      href: "https://github.com/ozodbeksunattilo-ctrl",
-    },
+  const channels = [
+    { ...socials.telegram, value: socials.telegram.handle },
+    { label: "Email", icon: FaEnvelope, color: "#EA4335", value: profile.email, href: `mailto:${profile.email}` },
+    { ...socials.github, value: socials.github.handle },
+    { ...socials.linkedin, value: socials.linkedin.handle },
+    { ...socials.instagram, value: socials.instagram.handle },
+    { label: c.labels.phone, icon: FaPhoneAlt, color: "#34C759", value: profile.phone, href: profile.phoneHref },
   ];
 
   const [form, setForm] = useState({
@@ -65,8 +44,19 @@ function Contact() {
     message: "",
   });
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [copied, setCopied] = useState(false);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -74,221 +64,150 @@ function Contact() {
 
     setStatus("loading");
 
-    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-      console.error(
-        "Telegram bot token/chat id topilmadi. .env faylini loyihaning root papkasiga qo'ying va dev serverni qayta ishga tushiring."
-      );
-      setStatus("error");
-      return;
-    }
-
-    const now = new Date();
-    const time = now.toLocaleString("en-GB", {
-      timeZone: "Asia/Tashkent",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-
-    const text =
-      `Yangi xabar - Portfolio\n\n` +
-      `Ism: ${form.name}\n` +
-      `Email: ${form.email}\n` +
-      `Telefon: ${form.phone || "Kiritilmagan"}\n` +
-      `Mavzu: ${form.subject || c.subjectFallback}\n` +
-      `Vaqt: ${time} (Tashkent)\n\n` +
-      `Xabar:\n${form.message}`;
-
-    // GET so'rov ishlatiladi (JSON POST body emas) — chunki JSON
-    // Content-Type sarlavhasi bilan POST so'rov brauzerdan chaqirilganda
-    // CORS preflight (OPTIONS) so'rovini talab qiladi va Telegram Bot API
-    // buni ko'pincha rad etadi. GET so'rov preflightsiz ishlaydi.
-    const url =
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage` +
-      `?chat_id=${encodeURIComponent(TELEGRAM_CHAT_ID)}&text=${encodeURIComponent(text)}`;
-
+    // The bot token lives only on the server (api/contact.js), never in the browser bundle
     try {
-      const res = await fetch(url, { method: "GET" });
-      const data = await res.json();
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, subject: form.subject || c.subjectFallback }),
+      });
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.ok) {
-        throw new Error(data.description || "Telegram API error");
+        throw new Error(data.error || `HTTP ${res.status}`);
       }
 
       setStatus("success");
       setForm({ name: "", email: "", subject: "", phone: "", message: "" });
     } catch (err) {
-      console.error("Telegram send failed:", err);
+      console.error("Contact form send failed:", err);
       setStatus("error");
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="relative px-4 sm:px-6 md:px-10 py-20 sm:py-28 md:py-36 max-w-6xl mx-auto bg-[#020617]"
-    >
-      {/* Eyebrow */}
-      <div className="flex items-center gap-3 mb-4">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
-          {c.eyebrow}
-        </span>
-        <span className="h-px flex-1 bg-white/10" />
-      </div>
+    <section id="contact" className="relative overflow-hidden pt-24 sm:pt-36">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-40 h-[520px] w-[520px] rounded-full bg-accent/10 blur-[140px]"
+      />
 
-      <div className="grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-14 mt-8">
-        {/* Left: info */}
-        <div>
-          <h2 className="font-black text-3xl sm:text-4xl md:text-5xl leading-tight text-white mb-4">
-            {c.title}
-          </h2>
-          <p className="text-gray-400 leading-relaxed mb-8 sm:mb-10 max-w-sm text-sm sm:text-base">
-            {c.subtitle}
-          </p>
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-10">
+        <Reveal className="flex items-center justify-between border-t border-line pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
+          <span className="flex items-center gap-3">
+            <span className="text-accent">(08)</span>
+            {c.eyebrow}
+          </span>
+        </Reveal>
 
-          <div className="space-y-3">
-            {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${label}: ${value}`}
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 hover:border-cyan-400/60 hover:bg-white/10 transition-colors"
-              >
-                <span className="flex items-center justify-center h-10 w-10 rounded-lg bg-cyan-400/10 text-cyan-400 text-base shrink-0">
-                  <Icon />
-                </span>
-                <span className="flex flex-col overflow-hidden">
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-gray-400">
-                    {label}
-                  </span>
-                  <span className="text-white text-sm group-hover:text-cyan-400 transition-colors truncate">
-                    {value}
-                  </span>
-                </span>
-              </a>
-            ))}
+        <h2 className="mt-12 text-[clamp(3rem,10vw,10rem)] font-semibold leading-[0.88] tracking-[-0.06em]">
+          <Lines
+            lines={[
+              c.title1,
+              <span className="font-serif font-normal italic tracking-[-0.03em] text-accent">{c.title2}</span>,
+            ]}
+          />
+        </h2>
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-10">
+          {/* Channels */}
+          <div className="min-w-0 lg:col-span-5">
+            <Reveal as="p" className="max-w-sm text-[15px] leading-relaxed text-mute">
+              {c.subtitle}
+            </Reveal>
+
+            <Reveal delay={0.05} className="mt-10 flex flex-wrap items-center gap-6">
+              <Magnetic strength={0.4}>
+                <a
+                  href={socials.telegram.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-36 w-36 flex-col items-center justify-center gap-2 rounded-full bg-accent text-ink transition-colors duration-500 hover:bg-paper sm:h-40 sm:w-40"
+                >
+                  <FiArrowUpRight className="text-2xl transition-transform duration-500 group-hover:rotate-45" aria-hidden />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em]">{c.write}</span>
+                </a>
+              </Magnetic>
+              <div>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="block break-all text-lg font-medium tracking-[-0.02em] underline decoration-line-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-xl"
+                >
+                  {profile.email}
+                </a>
+                <button
+                  onClick={copyEmail}
+                  className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mute transition-colors hover:text-paper"
+                >
+                  {copied ? <FiCheck className="text-accent" aria-hidden /> : <FiCopy aria-hidden />}
+                  <span aria-live="polite">{copied ? c.copied : c.copy}</span>
+                </button>
+              </div>
+            </Reveal>
+
+            <ul className="mt-12 border-t border-line">
+              {channels.map(({ label, icon: Icon, color, value, href }, i) => (
+                <Reveal as="li" key={label} delay={i * 0.04}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-4 border-b border-line py-4"
+                  >
+                    <Icon aria-hidden style={{ color }} className="shrink-0 text-[17px] transition-transform duration-500 group-hover:scale-110" />
+                    <span className="w-24 shrink-0 font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">{label}</span>
+                    <span className="min-w-0 flex-1 truncate text-[14px] transition-transform duration-500 group-hover:translate-x-1">
+                      {value}
+                    </span>
+                    <FiArrowUpRight
+                      aria-hidden
+                      className="shrink-0 text-dim transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                    />
+                  </a>
+                </Reveal>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        {/* Right: form */}
-        <div className="relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 md:p-8 overflow-hidden shadow-2xl">
-          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-purple-500/15 blur-3xl" />
+          {/* Form */}
+          <Reveal delay={0.1} className="min-w-0 lg:col-span-6 lg:col-start-7">
+            <div className="border border-line bg-ink-2/70 p-6 backdrop-blur-sm sm:p-10">
+              <h3 className="flex items-center justify-between text-2xl font-medium tracking-[-0.03em]">
+                {c.formTitle}
+                <FiSend aria-hidden className="text-lg text-accent" />
+              </h3>
 
-          <h3 className="relative font-black text-xl sm:text-2xl text-white mb-1">
-            {c.formTitle}
-          </h3>
-          <p className="relative text-gray-400 text-sm mb-6 sm:mb-8">{c.formSubtitle}</p>
+              <form onSubmit={onSubmit} className="mt-10 space-y-8">
+                <div className="grid gap-8 sm:grid-cols-2">
+                  <Field id="contact-name" name="name" label={c.labels.name} value={form.name} onChange={onChange} placeholder={c.placeholders.name} autoComplete="name" required />
+                  <Field id="contact-email" type="email" name="email" label={c.labels.email} value={form.email} onChange={onChange} placeholder={c.placeholders.email} autoComplete="email" required />
+                </div>
+                <div className="grid gap-8 sm:grid-cols-2">
+                  <Field id="contact-subject" name="subject" label={c.labels.subject} value={form.subject} onChange={onChange} placeholder={c.placeholders.subject} />
+                  <Field id="contact-phone" type="tel" name="phone" label={c.labels.phone} value={form.phone} onChange={onChange} placeholder={c.placeholders.phone} autoComplete="tel" />
+                </div>
+                <Field id="contact-message" textarea rows={5} name="message" label={c.labels.message} value={form.message} onChange={onChange} placeholder={c.placeholders.message} required />
 
-          <form onSubmit={onSubmit} className="relative space-y-5">
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="contact-name" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
-                  {c.labels.name}
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  value={form.name}
-                  onChange={onChange}
-                  placeholder={c.placeholders.name}
-                  required
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
-                  {c.labels.email}
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={onChange}
-                  placeholder={c.placeholders.email}
-                  required
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
-                />
-              </div>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                  <Button type="submit" icon={FiSend} disabled={status === "loading"} magnetic={false} className="w-full sm:w-auto">
+                    {status === "loading" ? c.sending : c.submit}
+                  </Button>
+
+                  <div aria-live="polite" className="text-[13px]">
+                    {status === "success" && (
+                      <p className="flex items-center gap-2 text-accent">
+                        <FiCheckCircle aria-hidden /> {c.success}
+                      </p>
+                    )}
+                    {status === "error" && (
+                      <p className="flex items-center gap-2 text-red-400">
+                        <FiAlertTriangle aria-hidden /> {c.error}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </form>
             </div>
-
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="contact-subject" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
-                  {c.labels.subject}
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  value={form.subject}
-                  onChange={onChange}
-                  placeholder={c.placeholders.subject}
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-phone" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
-                  {c.labels.phone}
-                </label>
-                <input
-                  id="contact-phone"
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={onChange}
-                  placeholder={c.placeholders.phone}
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="contact-message" className="block font-mono text-[11px] uppercase tracking-widest text-gray-300 mb-2">
-                {c.labels.message}
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                value={form.message}
-                onChange={onChange}
-                placeholder={c.placeholders.message}
-                required
-                rows={5}
-                className="w-full resize-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3.5 text-sm text-white placeholder:text-gray-400 outline-none focus:border-cyan-400 transition-colors"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full inline-flex items-center justify-center gap-2 bg-cyan-400 text-black font-semibold rounded-xl px-6 py-4 hover:shadow-[0_0_30px_#22d3ee] transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:hover:scale-100"
-            >
-              {status === "loading" ? (
-                c.sending
-              ) : (
-                <>
-                  <FiSend /> {c.submit}
-                </>
-              )}
-            </button>
-
-            {status === "success" && (
-              <div className="flex items-center gap-2 text-cyan-400 text-sm font-mono">
-                <FiCheckCircle /> {c.success}
-              </div>
-            )}
-            {status === "error" && (
-              <div className="flex items-center gap-2 text-red-400 text-sm font-mono">
-                <FiAlertTriangle /> {c.error}
-              </div>
-            )}
-          </form>
+          </Reveal>
         </div>
       </div>
     </section>

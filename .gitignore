@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets (Telegram bot token etc.)
+.env
+.env.*
+src/.env

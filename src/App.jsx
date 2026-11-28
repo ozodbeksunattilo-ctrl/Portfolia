@@ -1,51 +1,54 @@
-import React from "react";
+import { useCallback, useState } from "react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { LanguageProvider } from "./context/LanguageContext";
+import { useLanguage } from "./context/language";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import Loader from "./Components/ui/Loader";
 
 import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Skills from "./Pages/Skills";
-import Experience from "./Pages/Experience";
 import Projects from "./Pages/Projects";
+import About from "./Pages/About";
+import AITools from "./Pages/AITools";
+import Skills from "./Pages/Skills";
+import Bots from "./Pages/Bots";
+import Certificates from "./Pages/Certificates";
+import Experience from "./Pages/Experience";
 import Contact from "./Pages/Contact";
+
+function Site() {
+  const { t } = useLanguage();
+  const [ready, setReady] = useState(false);
+  const done = useCallback(() => setReady(true), []);
+
+  return (
+    <div className="relative min-h-screen overflow-x-clip bg-ink text-paper">
+      <AnimatePresence>{!ready && <Loader key="loader" label={t.loader} onDone={done} />}</AnimatePresence>
+      <div aria-hidden className="grain" />
+
+      <Header />
+      <main className="relative">
+        <Home ready={ready} />
+        <Projects />
+        <About />
+        <AITools />
+        <Skills />
+        <Bots />
+        <Certificates />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
 
 function App() {
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen overflow-x-hidden bg-[#020617] text-white">
-        {/* 🌌 Premium Space Background */}
-        <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden">
-          {/* Purple ambient glow */}
-          <div className="purple-glow"></div>
-
-          {/* Moving particles */}
-          <div className="stars"></div>
-
-          {/* Big glowing stars */}
-          <div className="stars2"></div>
-
-          {/* Meteors */}
-          <div className="shooting-stars"></div>
-
-          {/* Bottom neon line */}
-          <div className="bottom-line"></div>
-        </div>
-
-        {/* Website Content */}
-        <main className="relative z-10">
-          <Header />
-
-          <Home />
-          <About />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Contact />
-
-          <Footer />
-        </main>
-      </div>
+      <MotionConfig reducedMotion="user">
+        <Site />
+      </MotionConfig>
     </LanguageProvider>
   );
 }

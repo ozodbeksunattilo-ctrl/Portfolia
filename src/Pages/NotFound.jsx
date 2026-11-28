@@ -1,7 +1,6 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { FaHome, FaGhost, FaCode } from "react-icons/fa";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/language";
 
 function NotFound() {
   const { t } = useLanguage();
