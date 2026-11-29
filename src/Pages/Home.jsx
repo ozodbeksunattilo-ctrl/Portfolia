@@ -8,6 +8,7 @@ import { Lines } from "../Components/ui/Reveal";
 import { EASE } from "../Components/ui/ease";
 import Button from "../Components/ui/Button";
 import Magnetic from "../Components/ui/Magnetic";
+import SocialIcon from "../Components/ui/SocialIcon";
 
 // Token colours for the code card
 const tone = {
@@ -27,6 +28,7 @@ const CODE = [
   [["  ships: ", "k"], ["[", "p"]],
   [['    "formo.uz"', "s"], [", ", "p"], ['"zolvi.uz"', "s"], [",", "p"]],
   [['    "educomfort.uz"', "s"], [", ", "p"], ['"mahalladosh.uz"', "s"], [",", "p"]],
+  [['    "ustoz-top.vercel.app"', "s"], [",", "p"]],
   [["  ],", "p"]],
   [["  stack: ", "k"], ["[", "p"], ['"React"', "s"], [", ", "p"], ['"Tailwind"', "s"], [", ", "p"], ['"AI"', "s"], ["],", "p"]],
   [["  available: ", "k"], ["true", "b"], [",", "p"]],
@@ -82,6 +84,7 @@ function CodeCard({ play }) {
         <span aria-hidden>JS</span>
       </figcaption>
       <pre
+        role="img"
         aria-label="const developer = { name: Otabek Begmatov, role: Frontend Developer, location: Uzbekistan, available: true }"
         className="overflow-hidden px-4 py-5 font-mono text-[11.5px] leading-[1.85] sm:text-[12.5px]"
       >
@@ -252,16 +255,16 @@ function Home({ ready }) {
                 </Button>
               )}
               <div className="flex gap-3">
-                {[socials.github, socials.telegram].map(({ label, href, icon: Icon, color }) => (
+                {[socials.github, socials.telegram, socials.instagram].map(({ id, label, href }) => (
                   <Magnetic key={label} strength={0.3}>
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="flex h-[50px] w-[50px] items-center justify-center border border-line-strong text-lg transition-colors hover:border-accent hover:text-accent"
+                      className="block transition-transform duration-500 ease-out-expo hover:-translate-y-1 hover:-rotate-6"
                     >
-                      <Icon style={{ color }} />
+                      <SocialIcon id={id} size={50} />
                     </a>
                   </Magnetic>
                 ))}

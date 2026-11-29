@@ -41,4 +41,8 @@ export default defineConfig({
     tailwindcss(),
     contactApi(),
   ],
+  build: {
+    // Keep SVG logos as cached files: inlined, they would repeat in the prerendered HTML
+    assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
+  },
 })

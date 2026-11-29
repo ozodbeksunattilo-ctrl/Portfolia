@@ -9,8 +9,8 @@
   --color-ink-2: #101012;
   --color-ink-3: #16161a;
   --color-paper: #edebe6;
-  --color-mute: #8d8c88;
-  --color-dim: #5e5d5a;
+  --color-mute: #a3a29e;
+  --color-dim: #7f7e7a;
   --color-line: rgb(237 235 230 / 0.09);
   --color-line-strong: rgb(237 235 230 / 0.18);
   --color-accent: #ff5b1f;
@@ -125,6 +125,35 @@ button:not(:disabled),
   to { transform: translateX(-100%); }
 }
 
+/* Ambient AI logos drifting in the page background */
+.ambient-logo {
+  opacity: 0.16;
+  will-change: transform;
+  animation-name: drift-0;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.ambient-logo--1 { animation-name: drift-1; }
+.ambient-logo--2 { animation-name: drift-2; }
+
+@keyframes drift-0 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(60px, -40px) rotate(8deg); }
+  50% { transform: translate(110px, 30px) rotate(-4deg); }
+  75% { transform: translate(40px, 70px) rotate(6deg); }
+}
+@keyframes drift-1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-70px, 50px) rotate(-10deg); }
+  50% { transform: translate(-30px, 120px) rotate(5deg); }
+  75% { transform: translate(50px, 40px) rotate(-6deg); }
+}
+@keyframes drift-2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(80px, 60px) rotate(12deg); }
+  66% { transform: translate(-60px, 90px) rotate(-8deg); }
+}
+
 /* Availability pulse */
 @keyframes ping-soft {
   0% { transform: scale(1); opacity: 0.7; }
@@ -149,6 +178,7 @@ button:not(:disabled),
   .marquee {
     overflow-x: auto;
   }
+  .ambient-logo,
   .marquee__track,
   .ping-soft,
   .caret {

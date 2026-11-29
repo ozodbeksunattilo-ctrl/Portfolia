@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { FiArrowUpRight, FiSend, FiCheckCircle, FiAlertTriangle, FiCopy, FiCheck } from "react-icons/fi";
-import { FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 import { useLanguage } from "../context/language";
 import { profile, socials } from "../data/profile";
 import { Lines, Reveal } from "../Components/ui/Reveal";
 import Magnetic from "../Components/ui/Magnetic";
 import Button from "../Components/ui/Button";
+import SocialIcon from "../Components/ui/SocialIcon";
 
 const fieldClass =
   "peer w-full border-0 border-b border-line-strong bg-transparent px-0 pb-3 pt-2 text-[15px] text-paper placeholder:text-dim outline-none transition-colors focus:border-accent";
@@ -29,11 +29,11 @@ function Contact() {
 
   const channels = [
     { ...socials.telegram, value: socials.telegram.handle },
-    { label: "Email", icon: FaEnvelope, color: "#EA4335", value: profile.email, href: `mailto:${profile.email}` },
+    { id: "email", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { ...socials.github, value: socials.github.handle },
     { ...socials.linkedin, value: socials.linkedin.handle },
     { ...socials.instagram, value: socials.instagram.handle },
-    { label: c.labels.phone, icon: FaPhoneAlt, color: "#34C759", value: profile.phone, href: profile.phoneHref },
+    { id: "phone", label: c.labels.phone, value: profile.phone, href: profile.phoneHref },
   ];
 
   const [form, setForm] = useState({
@@ -146,17 +146,17 @@ function Contact() {
             </Reveal>
 
             <ul className="mt-12 border-t border-line">
-              {channels.map(({ label, icon: Icon, color, value, href }, i) => (
+              {channels.map(({ id, label, value, href }, i) => (
                 <Reveal as="li" key={label} delay={i * 0.04}>
                   <a
                     href={href}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-4 border-b border-line py-4"
+                    className="group flex items-center gap-4 border-b border-line py-3.5"
                   >
-                    <Icon aria-hidden style={{ color }} className="shrink-0 text-[17px] transition-transform duration-500 group-hover:scale-110" />
-                    <span className="w-24 shrink-0 font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">{label}</span>
-                    <span className="min-w-0 flex-1 truncate text-[14px] transition-transform duration-500 group-hover:translate-x-1">
-                      {value}
+                    <SocialIcon id={id} size={44} className="transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110" />
+                    <span className="flex min-w-0 flex-1 flex-col transition-transform duration-500 group-hover:translate-x-1">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">{label}</span>
+                      <span className="truncate text-[15px] font-medium">{value}</span>
                     </span>
                     <FiArrowUpRight
                       aria-hidden

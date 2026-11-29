@@ -1,6 +1,5 @@
-import { FaGithub, FaTelegramPlane, FaLinkedinIn, FaInstagram } from "react-icons/fa";
-
 // Language-neutral personal data. Translatable copy lives in src/i18n/*.
+// Icons for these links are drawn by Components/ui/SocialIcon (keyed by `id`).
 export const profile = {
   name: "Otabek Begmatov",
   email: "otabekbegmatov31@gmail.com",
@@ -14,31 +13,27 @@ export const profile = {
 
 export const socials = {
   github: {
+    id: "github",
     label: "GitHub",
     handle: "ozodbeksunattilo-ctrl",
     href: "https://github.com/ozodbeksunattilo-ctrl",
-    icon: FaGithub,
-    color: "#FFFFFF",
   },
   telegram: {
+    id: "telegram",
     label: "Telegram",
     handle: "@begmatovotabek",
     href: "https://t.me/begmatovotabek",
-    icon: FaTelegramPlane,
-    color: "#26A5E4",
   },
   linkedin: {
+    id: "linkedin",
     label: "LinkedIn",
     handle: "otabek-begmatov",
     href: "https://www.linkedin.com/in/otabek-begmatov-249773427",
-    icon: FaLinkedinIn,
-    color: "#0A66C2",
   },
   instagram: {
+    id: "instagram",
     label: "Instagram",
     handle: "@otabekbegmatovv",
     href: "https://www.instagram.com/otabekbegmatovv",
-    icon: FaInstagram,
-    color: "#E4405F",
   },
 };

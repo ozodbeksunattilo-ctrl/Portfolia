@@ -20,7 +20,7 @@ export default defineConfig([
   },
   {
     // Server-side code: Vercel functions and the Vite config run in Node
-    files: ['api/**/*.js', 'vite.config.js'],
+    files: ['api/**/*.js', 'scripts/**/*.js', 'vite.config.js'],
     languageOptions: {
       globals: globals.node,
     },

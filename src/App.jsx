@@ -5,6 +5,7 @@ import { useLanguage } from "./context/language";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 import Loader from "./Components/ui/Loader";
+import AmbientLogos from "./Components/ui/AmbientLogos";
 
 import Home from "./Pages/Home";
 import Projects from "./Pages/Projects";
@@ -22,8 +23,9 @@ function Site() {
   const done = useCallback(() => setReady(true), []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-ink text-paper">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-ink text-paper">
       <AnimatePresence>{!ready && <Loader key="loader" label={t.loader} onDone={done} />}</AnimatePresence>
+      {ready && <AmbientLogos />}
       <div aria-hidden className="grain" />
 
       <Header />

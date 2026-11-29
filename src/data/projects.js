@@ -32,6 +32,15 @@ export const projects = [
     repos: [],
   },
   {
+    id: "ustoztop",
+    name: "UstozTop",
+    url: "https://ustoz-top.vercel.app",
+    domain: "ustoz-top.vercel.app",
+    image: "/projects/ustoztop.webp",
+    stack: ["React", "Vite", "Tailwind CSS", "Express", "TypeScript", "Prisma", "PostgreSQL", "Gemini AI"],
+    repos: [{ label: "UstozTop", href: `${GITHUB}/UstozTop` }],
+  },
+  {
     id: "mahalladosh",
     name: "Mahalladosh",
     url: "https://mahalladosh.uz",
